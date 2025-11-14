@@ -1,0 +1,72 @@
+.home-section {
+  --horizontal-padding: clamp(1rem, 5vw, 150px);
+  --heading-font-size: clamp(2.5rem, 10vw, 120px);
+  --img-opacity: 0.2;
+  --section-height: 100dvh; // Используем динамические единицы
+
+  width: 100%;
+  height: var(--section-height);
+  padding: 0 var(--horizontal-padding);
+  display: flex;
+  align-items: center;
+  position: relative; // Изменено с fixed для лучшей адаптации
+  opacity: 0;
+  transition: opacity 1s ease;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  &.active {
+    position: relative;
+    opacity: 1;
+  }
+
+  .hero-heading {
+    color: #ffffff;
+    font-size: var(--heading-font-size);
+    text-transform: capitalize;
+    font-weight: 300;
+    line-height: 1.2;
+    margin: 0;
+    z-index: 2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+
+    @media (max-width: 768px) {
+      text-align: center;
+      width: 100%;
+    }
+  }
+
+  .home-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 50%;
+    object-fit: cover;
+    opacity: var(--img-opacity);
+    z-index: 1;
+
+    @media (max-width: 992px) {
+      width: 100%;
+      object-position: center;
+      opacity: calc(var(--img-opacity) * 0.7);
+    }
+  }
+
+  @media (max-width: 992px) {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px; // Для навбара
+  }
+
+  @media (max-width: 576px) {
+    --heading-font-size: clamp(2rem, 8vw, 3.5rem);
+    --horizontal-padding: 1rem;
+    --img-opacity: 0.15;
+
+    .home-img {
+      opacity: calc(var(--img-opacity) * 0.5);
+    }
+  }
+}

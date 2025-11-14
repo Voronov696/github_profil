@@ -1,0 +1,17 @@
+
+<nav class="navbar">
+  <div class="logo">
+    <a href="/">MySite</a>
+  </div>
+  <div class="hamburger" (click)="toggleMenu()" [class.active]="isMenuOpen" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <ul class="link-group" [class.active]="isMenuOpen" aria-expanded="isMenuOpen">
+    <li><a class="link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a></li>
+    <li><a class="link" routerLink="/projects" routerLinkActive="active" (click)="closeMenu()">Projects</a></li>
+    <li><a class="link" routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a></li>
+    <li><a class="link" routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a></li>
+  </ul>
+</nav>

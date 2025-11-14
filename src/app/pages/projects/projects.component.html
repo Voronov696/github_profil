@@ -1,0 +1,82 @@
+<section class="project-section">
+  <h1 class="project-heading">Certains de mes projets</h1>
+  
+  <div class="project-container">
+    <!-- Карточка 1 -->
+    <div 
+      class="project-card" 
+      [class.active]="activeIndex === 0"
+      (click)="toggleCard(0)"
+    >
+      <img src="assets/project-1.png" alt="Project 01" class="project-img">
+      <div class="project-content">
+        <h2 class="project-title">project 01</h2>
+        <p class="project-info">
+          IFAPME, je pense que cette page peut être considérée comme mon meilleur projet, puisque je n'en
+          ai pas encore créé d'autres, et si je l'ai créée, c'était uniquement à des fins de formation.
+        </p>
+        <div class="project-btn-grp">
+          <button class="project-btn">plus de photos</button>
+          <button class="project-btn live">Plus d'information</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Карточка 2 -->
+    <div 
+      class="project-card" 
+      [class.active]="activeIndex === 1"
+      (click)="toggleCard(1)"
+    >
+      <img src="assets/project-2.png" alt="Project 02" class="project-img">
+      <div class="project-content">
+        <h2 class="project-title">project 02</h2>
+        <p class="project-info">
+          Désolé mais ce projet n'est pas prêt pour le moment
+        </p>
+        <div class="project-btn-grp">
+          <button class="project-btn">plus de photos</button>
+          <button class="project-btn live">Plus d'information</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Карточка 3 -->
+    <div 
+      class="project-card" 
+      [class.active]="activeIndex === 2"
+      (click)="toggleCard(2)"
+    >
+      <img src="assets/project-3.png" alt="Project 03" class="project-img">
+      <div class="project-content">
+        <h2 class="project-title">project 03</h2>
+        <p class="project-info">
+          Désolé mais ce projet n'est pas prêt pour le moment
+        </p>
+        <div class="project-btn-grp">
+          <button class="project-btn">plus de photos</button>
+          <button class="project-btn live">Plus d'information</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Карточка 4 -->
+    <div 
+      class="project-card" 
+      [class.active]="activeIndex === 3"
+      (click)="toggleCard(3)"
+    >
+      <img src="assets/project-4.png" alt="Project 04" class="project-img">
+      <div class="project-content">
+        <h2 class="project-title">project 04</h2>
+        <p class="project-info">
+          Désolé mais ce projet n'est pas prêt pour le moment
+        </p>
+        <div class="project-btn-grp">
+          <button class="project-btn">plus de photos</button>
+          <button class="project-btn live">Plus d'information</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

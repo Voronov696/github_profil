@@ -1,0 +1,264 @@
+.about-section {
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(50px, 10vw, 150px) clamp(20px, 8vw, 100px) 0;
+  top: 0;
+  transition: 1s;
+  box-sizing: border-box;
+}
+
+.about {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(20px, 4vw, 40px);
+
+  @media (min-width: 992px) {
+    grid-template-columns: 30% 65%;
+  }
+}
+
+.about-img-container {
+  position: relative;
+  
+  a {
+    text-decoration: none;
+    color: white;
+  }
+}
+
+.about-info {
+  color: #fff;
+  opacity: 0.6;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: clamp(24px, 3vw, 40px);
+}
+
+.about-img {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.download-cv-btn {
+  position: absolute;
+  bottom: clamp(10px, 3vw, 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: clamp(8px, 1.5vw, 10px) clamp(15px, 3vw, 20px);
+  color: #fff;
+  border: none;
+  font-size: clamp(14px, 2vw, 16px);
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: .5s;
+  background: rgba(0, 0, 0, 0.5);
+  width: 80%;
+  max-width: 200px;
+  text-align: center;
+
+  &:hover {
+    background: #000;
+  }
+}
+
+.skill-section {
+  position: relative;
+  margin: clamp(30px, 8vw, 100px) 0;
+  overflow-y: auto;
+}
+
+.heading {
+  text-align: center;
+  font-size: clamp(30px, 8vw, 60px);
+  color: #fff;
+  text-transform: capitalize;
+  font-weight: 300;
+  margin-bottom: clamp(30px, 8vw, 100px);
+}
+
+.skills-container {
+  width: 95%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(30px, 8vw, 100px);
+  color: #fff;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.skill-card {
+  position: relative;
+}
+
+.skill-img {
+  display: block;
+  margin: auto;
+  height: clamp(100px, 25vw, 200px);
+}
+
+.skill-name {
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 300;
+  text-align: center;
+  text-transform: capitalize;
+  margin: clamp(15px, 3vw, 30px) 0 clamp(10px, 2vw, 20px);
+}
+
+.skill-info {
+  text-align: center;
+  opacity: 0.5;
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: clamp(20px, 3vw, 30px);
+}
+
+.skill-level {
+  position: absolute;
+  top: clamp(40px, 10vw, 80px); /* Измените для вертикального смещения круга навыков */
+  right: 0;
+  width: clamp(80px, 20vw, 150px);
+  height: clamp(80px, 20vw, 150px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(16px, 3vw, 22px);
+  border-radius: 50%;
+  border: clamp(5px, 1vw, 10px) solid;
+
+  @media (max-width: 576px) {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 15px auto;
+  }
+}
+
+.skill-card:nth-child(1) .skill-level {
+  background: #ff4f4f28;
+  border-color: #ff4f4f;
+  color: #ff4f4f;
+}
+
+.skill-card:nth-child(2) .skill-level {
+  background: #4fa0ff28;
+  border-color: #4fa0ff;
+  color: #4fa0ff;
+}
+
+.skill-card:nth-child(3) .skill-level {
+  background: #ffed4f28;
+  border-color: #ffed4f;
+  color: #ffed4f;
+}
+
+.timeline {
+  display: block;
+  width: clamp(90%, 80%, 100%);
+  margin: clamp(50px, 10vw, 150px) auto;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: calc(clamp(30px, 8vw, 100px) + clamp(50px, 10vw, 150px)); /* Измените для смещения линии вверх/вниз */
+    left: 50%;
+    height: calc(100% - (clamp(30px, 8vw, 100px) + clamp(50px, 10vw, 150px))); /* Измените высоту линии */
+    width: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: -1;
+    transform: translateX(-50%);
+
+    @media (max-width: 768px) {
+      display: none; // Убираем линию на телефонах
+    }
+  }
+}
+
+.timeline .heading {
+  margin-bottom: clamp(50px, 10vw, 150px);
+}
+
+.card {
+  width: 100%;
+  padding: clamp(15px, 3vw, 30px);
+  border-radius: 10px;
+  color: #ffffff;
+  margin: 0 0 clamp(30px, 5vw, 80px);
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+  @media (min-width: 768px) {
+    width: 45%;
+    margin: clamp(20px, 5vw, 40px) 0;
+
+    &:nth-child(odd) {
+      margin-right: auto;
+    }
+    &:nth-child(even) {
+      margin-left: auto;
+    }
+
+    &.card.card-1:before,
+    &.card.card-2:before,
+    &.card.card-3:before,
+    &.card.card-4:before {
+      content: '';
+      position: absolute;
+      top: 50%; /* Центрируем вертикально относительно карточки */
+      width: clamp(15px, 3vw, 20px);
+      height: clamp(15px, 3vw, 20px);
+      border: clamp(3px, 1vw, 5px) solid #000000;
+      border-radius: 50%;
+      z-index: 1;
+      left: 50%; /* Выравниваем по центру линии */
+      transform: translateX(-50%) translateY(-50%); /* Центрируем относительно верхней точки карточки */
+    }
+
+    &.card.card-1:before {
+      background: #ff4f4f; /* Цвет для 2021 */
+      left: -11%;
+    }
+    &.card.card-2:before {
+      background: #ffb84f; /* Цвет для 2022 */
+      left: 111%;
+    }
+    &.card.card-3:before {
+      background: #3dca5c; /* Цвет для 2023 */
+      left: -11%;
+    }
+    &.card.card-4:before {
+      background: #11a0ff; /* Цвет для 2024 */
+      left: 111%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    &:before {
+      display: none; // Убираем кружочки на мобильных
+    }
+  }
+}
+
+.card:nth-child(2) { background: #ff4f4f; }
+.card:nth-child(3) { background: #ffb84f; }
+.card:nth-child(4) { background: #3dca5c; }
+.card:nth-child(5) { background: #11a0ff; } /* Изменен цвет на #11a0ff для соответствия кругу */
+
+.card-body:before {
+  display: none; // Убираем пунктирную линию
+}
+
+.card-title {
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 300;
+  margin-bottom: clamp(10px, 2vw, 20px);
+}

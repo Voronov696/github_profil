@@ -1,0 +1,64 @@
+<section class="contact-section">
+  <div class="contact-container">
+    <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="contact-form">
+      <input 
+        type="text" 
+        name="name" 
+        placeholder="Your Name" 
+        [(ngModel)]="formData.name"
+        required 
+      />
+      <input 
+        type="email" 
+        name="email" 
+        placeholder="Your Email" 
+        [(ngModel)]="formData.email"
+        required 
+        autocapitalize="off" 
+      />
+      <textarea 
+        id="msg" 
+        name="message" 
+        placeholder="Your Message" 
+        [(ngModel)]="formData.message"
+        required
+      ></textarea>
+
+      <button 
+        type="submit" 
+        class="form-submit-btn" 
+        [disabled]="!contactForm.valid || isSubmitting"
+      >
+        @if (isSubmitting) {
+          Sending...
+        } @else {
+          Send Message
+        }
+      </button>
+
+      <!-- Сообщения только после отправки -->
+      @if (status) {
+        <p class="status-message" 
+           [class.success]="status === 'sent'" 
+           [class.error]="status === 'error'">
+          @if (status === 'sent') {
+            Message sent successfully!
+          } @else if (status === 'error') {
+            @if (errorMessage) {
+              {{ errorMessage }}
+            } @else {
+              Error sending message. Please check your email and try again.
+            }
+          }
+        </p>
+      }
+    </form>
+  </div>
+
+  <div class="map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1548.4602874299467!2d4.439708103455763!3d50.40545536067911!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c2271f60ac5765%3A0x8a83bbe66a99bfa2!2sCentre%20IFAPME%20de%20Charleroi%20-%20Site%20E6K!5e1!3m2!1sru!2sbe!4v1759932407933!5m2!1sru!2sbe"
+      width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
